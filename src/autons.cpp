@@ -446,3 +446,7 @@ void grab_and_score_pin(double heading, double distance) {
   chassis.pid_wait();
   score_on_goal();
 }
+void practice_auton_one(){
+  chassis.pid_drive_set(28_in,DRIVE_SPEED);
+  chassis.pid_swing_set(ez::RIGHT_SWING,-90_deg,TURN_SPEED);
+}
