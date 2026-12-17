@@ -376,7 +376,7 @@ void measure_offsets() {
 // . . .
 // Make your own autonomous functions here!
 // . . .
-/*
+
 // Original custom auton
 void custom_auton() {
   // Example of a custom auton
@@ -390,45 +390,7 @@ void custom_auton() {
  chassis.pid_odom_set({{12_in,24_in}, fwd, DRIVE_SPEED});
  chassis.pid_odom_set({{12_in,24_in}, fwd, DRIVE_SPEED});
 }
-*/
 
-/*
-// Previous placeholder version (intake + claw + timed lift)
-void custom_auton() {
-  // 1. Drive to the first game object with the intake running
-  intake_motors.move(127);
-  chassis.pid_drive_set(24_in, DRIVE_SPEED, true);
-  chassis.pid_wait();
-  pros::delay(300);  // give the intake time to pull it in
-  intake_motors.move(0);
-
-  // 2. Turn toward the goal and drive up to it
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
-  chassis.pid_wait();
-  chassis.pid_drive_set(18_in, DRIVE_SPEED, true);
-  chassis.pid_wait();
-
-  // 3. Grab the goal with the claw
-  claw.set(true);
-  pros::delay(250);
-
-  // 4. Raise the lift and score
-  lift_motors.move(125);
-  pros::delay(800);
-  lift_motors.move(0);
-  intake_motors.move(127);
-  pros::delay(600);
-  intake_motors.move(0);
-
-  // 5. Release, lower the lift, and back away
-  claw.set(false);
-  lift_motors.move(-125);
-  pros::delay(800);
-  lift_motors.move(0);
-  chassis.pid_drive_set(-12_in, DRIVE_SPEED);
-  chassis.pid_wait();
-}
-*/
 
 // ---- Custom auton settings (tune these first) ----
 // Lift positions are in motor degrees, measured from fully down
@@ -474,12 +436,10 @@ void score_on_goal() {
 void grab_and_score_pin(double heading, double distance) {
   chassis.pid_turn_set(heading * SIDE, TURN_SPEED);
   chassis.pid_wait();
-  intake_motors.move(127);
   chassis.pid_drive_set(distance, SLOW_SPEED);
   chassis.pid_wait();
   pros::delay(250);
   claw.set(CLAMP_CLOSED);
-  intake_motors.move(0);
 
   lift_to(LIFT_CARRY, false);
   chassis.pid_drive_set(-distance, DRIVE_SPEED);
