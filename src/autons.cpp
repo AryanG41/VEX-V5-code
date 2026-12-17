@@ -450,10 +450,10 @@ const bool CLAMP_CLOSED = true;  // flip if claw.set(true) opens your clamp
 const bool CLAMP_OPEN = !CLAMP_CLOSED;
 
 void lift_to(double target, bool wait) {
-  lift_motors.move_absolute(target, LIFT_SPEED);
+  lift.move_absolute(target, LIFT_SPEED);
   if (!wait) return;
   uint32_t start = pros::millis();
-  while (fabs(lift_motors.get_position() - target) > 10 && pros::millis() - start < 1500)
+  while (fabs(lift.get_position() - target) > 10 && pros::millis() - start < 1500)
     pros::delay(ez::util::DELAY_TIME);
 }
 
@@ -485,29 +485,4 @@ void grab_and_score_pin(double heading, double distance) {
   chassis.pid_drive_set(-distance, DRIVE_SPEED);
   chassis.pid_wait();
   score_on_goal();
-}
-
-void custom_auton() {
-  // Lift must start fully down
-  lift_motors.tare_position_all();
-  lift_motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-  uint32_t start = pros::millis();
-  claw.set(CLAMP_CLOSED);
-
-  // Step 1: score preload
-  lift_to(LIFT_CARRY, false);
-  chassis.pid_drive_set(24_in, DRIVE_SPEED, true);
-  chassis.pid_wait();
-  score_on_goal();
-
-  // Steps 2-3: grab and score field pin 1
-  grab_and_score_pin(-30, PIN1_DISTANCE);
-
-  // Step 4: pin 2, only if there's time
-  if (pros::millis() - start < PIN2_CUTOFF_MS)
-    grab_and_score_pin(-60, PIN2_DISTANCE);
-
-  intake_motors.move(0);
-  lift_motors.move(0);
-  ez::screen_print("Auton time: " + util::to_string_with_precision((pros::millis() - start) / 1000.0) + " s", 1);
 }

@@ -255,22 +255,22 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
     if(master.get_digital(DIGITAL_Y)) {
-      lift_motors.move(125);
+      lift.move(125);
     }
     else if(master.get_digital(DIGITAL_X)) {
-      lift_motors.move(-125);
+      lift.move(-125);
     }
     else {
-      lift_motors.move(0);
+      lift.move(0);
     }
-    if(master.get_digital(DIGITAL_LEFT)) {
-      intake_motors.move(127);
+    if(master.get_digital(DIGITAL_UP)) {
+      toggle.move(127);
     }
-    else if(master.get_digital(DIGITAL_RIGHT)) {
-      intake_motors.move(-127);
+    else if(master.get_digital(DIGITAL_DOWN)) {
+      toggle.move(-127);
     }
     else {
-      intake_motors.move(0);
+      toggle.move(0);
     }
     claw.button_toggle(master.get_digital(DIGITAL_R2));
 
