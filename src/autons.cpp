@@ -447,6 +447,6 @@ void grab_and_score_pin(double heading, double distance) {
   score_on_goal();
 }
 void practice_auton_one(){
-  chassis.pid_drive_set(12_in,DRIVE_SPEED);
+  chassis.pid_drive_set(12_in,DRIVE_SPEED,true);
   chassis.pid_turn_set(-90_deg,TURN_SPEED);
 }
