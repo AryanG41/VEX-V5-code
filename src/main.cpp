@@ -254,24 +254,24 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SPLIT);    // Flipped split arcade
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
 
-    if(master.get_digital(DIGITAL_Y)) {
-      lift.move(125);
-    }
-    else if(master.get_digital(DIGITAL_X)) {
-      lift.move(-125);
-    }
-    else {
-      lift.move(0);
-    }
-    if(master.get_digital(DIGITAL_UP)) {
-      toggle.move(127);
-    }
-    else if(master.get_digital(DIGITAL_DOWN)) {
-      toggle.move(-127);
-    }
-    else {
-      toggle.move(0);
-    }
+    // if(master.get_digital(DIGITAL_Y)) {
+    //   lift.move(125);
+    // }
+    // else if(master.get_digital(DIGITAL_X)) {
+    //   lift.move(-125);
+    // }
+    // else {
+    //   lift.move(0);
+    // }
+    // if(master.get_digital(DIGITAL_UP)) {
+    //   toggle.move(127);
+    // }
+    // else if(master.get_digital(DIGITAL_DOWN)) {
+    //   toggle.move(-127);
+    // }
+    // else {
+    //   toggle.move(0);
+    // }
     claw.button_toggle(master.get_digital(DIGITAL_R2));
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
