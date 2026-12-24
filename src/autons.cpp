@@ -452,7 +452,20 @@ void practice_auton_one(){
   // chassis.pid_turn_set(-90_deg,TURN_SPEED);
   // chassis.pid_wait();
   chassis.odom_xyt_set(0_in,0_in,0_deg);
-  chassis.pid_odom_set({{-18_in,18_in,-90_deg},fwd,DRIVE_SPEED});
-  chassis.pid_wait();
-  
-}
+  chassis.pid_odom_set({{10_in,18_in,45_deg},fwd,DRIVE_SPEED});
+  chassis.pid_wait_quick_chain();
+  chassis.pid_odom_set({{-8_in,-12_in,-45_deg},fwd,DRIVE_SPEED});
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-90_deg,TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(4_in,DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(-4_in,DRIVE_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(90_deg,TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_odom_set({{-2_in,24_in,0_deg},fwd,DRIVE_SPEED});
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(-90_deg,TURN_SPEED);
+  chassis.pid_wait_quick_chain();
+  chassis.pid_drive_set(3_in,DRIVE_SPEED);
