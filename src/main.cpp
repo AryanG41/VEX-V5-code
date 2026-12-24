@@ -24,6 +24,18 @@ ez::tracking_wheel horiz_tracker(5, 2, .25);  // This tracking wheel is perpendi
 ez::tracking_wheel vert_tracker(1, 2, 3.5);   // This tracking wheel is parallel to the drive wheels
 
 /**
+ * Shows the live robot heading (degrees) on the controller screen.
+ * Only prints when not connected to a competition switch.
+ */
+void controller_angle_task() {
+  while (true) {
+    if (!pros::competition::is_connected())
+      master.print(0, 0, "Angle: %.2f    ", chassis.drive_imu_get());  // Trailing spaces clear old digits
+    pros::delay(100);  // The controller screen can't update faster than every 50ms
+  }
+}
+
+/**
  * Runs initialization code. This occurs as soon as the program is started.
  *
  * All other competition modes are blocked by initialize; it is recommended
@@ -80,6 +92,9 @@ void initialize() {
   chassis.initialize();
   ez::as::initialize();
   master.rumble(chassis.drive_imu_calibrated() ? "." : "---");
+
+  // Start this after the IMU has calibrated
+  pros::Task controllerAngleTask(controller_angle_task);
 }
 
 /**
